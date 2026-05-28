@@ -1,14 +1,17 @@
 package com.generation.ecommercejogos.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-
+//trocar nome produto para jogo!!! depois ><
 @Entity //cria a entidade/tabela
 @Table(name = "tb_produto")
 public class Produto {
@@ -26,11 +29,11 @@ public class Produto {
 	
 	@NotNull(message = "A disponibilidade do Jogo é obrigatório!")
 	private boolean disponibilidade; 
-	
-	@NotBlank(message = "A Categoria do Jogo é obrigatório!")
-	@Size(min = 2, max = 100, message = "A Categoria do Jogo deve ter no minimo 2 e no máximo 100 caracteres.")
-	private String categoria;
 
+	@ManyToOne
+	@JsonIgnoreProperties("produto")
+	private Categoria categoria;
+	
 	public Long getId() {
 		return id;
 	}
@@ -63,14 +66,14 @@ public class Produto {
 		this.disponibilidade = disponibilidade;
 	}
 
-	public String getCategoria() {
+	public Categoria getCategoria() {
 		return categoria;
 	}
 
-	public void setCategoria(String categoria) {
+	public void setCategoria(Categoria categoria) {
 		this.categoria = categoria;
-	} 
-	
+	}
+
 	
 }
 
